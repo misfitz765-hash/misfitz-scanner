@@ -1,5 +1,11 @@
 const express = require("express");
+const cors = require("cors");
+
 const app = express();
+
+app.use(cors({
+  origin: "https://misfitz-scanner.onrender.com"
+}));
 
 app.use(express.json());
 
@@ -26,14 +32,15 @@ app.post("/api/scan", (req, res) => {
   };
 
   scans.push(scan);
-  res.json({ success: true, scan });
-});
 
-app.get("/api/scans", (req, res) => {
-  res.json(scans);
+  res.json({
+    success: true,
+    scan
+  });
 });
 
 const PORT = process.env.PORT || 3000;
+
 app.listen(PORT, () => {
   console.log("MISFITZ backend running on " + PORT);
 });
