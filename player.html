@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,6 +31,7 @@ button{
  background:#00ff9c;color:#00170d;border:0;
  font-weight:bold;border-radius:7px;font-size:15px;
 }
+button:disabled{opacity:.6}
 .status{color:#ffbd55;margin-top:20px;font-size:13px}
 .footer{text-align:center;color:#63717a;font-size:11px;margin-top:30px}
 </style>
@@ -50,9 +52,9 @@ button{
    I understand and consent to the verification process.
   </label>
 
-  <button onclick="startCheck()">CONTINUE</button>
+  <button id="continueBtn" onclick="startCheck()">CONTINUE</button>
 
-  <div class="status" id="status">
+  <div class="status" id="status" aria-live="polite">
    SYSTEM: WAITING FOR PLAYER
   </div>
  </div>
@@ -63,10 +65,13 @@ button{
 </div>
 
 <script>
-function startCheck(){
+const API_URL = "https://detection-fkq3.onrender.com";
+
+async function startCheck(){
  const player=document.getElementById("player").value.trim();
  const consent=document.getElementById("consent").checked;
  const status=document.getElementById("status");
+ const button=document.getElementById("continueBtn");
 
  if(!player){
   status.textContent="ERROR: ENTER PLAYER ID";
@@ -77,9 +82,35 @@ function startCheck(){
   return;
  }
 
- status.textContent=
- "PLAYER REGISTERED: "+player+
- " | DEVICE SCANNER NOT CONNECTED";
+ button.disabled=true;
+ status.textContent="CONNECTING TO MISFITZ SERVER...";
+
+ try{
+  const response=await fetch(API_URL+"/api/scan",{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({
+    playerId:player,
+    consent:true
+   })
+  });
+
+  const result=await response.json();
+
+  if(!response.ok){
+   throw new Error(result.error || "Registration failed");
+  }
+
+  status.textContent=
+   "PLAYER REGISTERED: "+result.scan.playerId+
+   " | ID: "+result.scan.id+
+   " | DEVICE SCANNER NOT CONNECTED";
+
+ }catch(error){
+  status.textContent="SERVER ERROR: "+error.message;
+ }finally{
+  button.disabled=false;
+ }
 }
 </script>
 </body>
