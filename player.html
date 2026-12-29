@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MISFITZ | Player Verification</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#070b10;color:#e8f0f5;
+ font-family:Arial,sans-serif;padding:22px;
+}
+.container{max-width:480px;margin:45px auto}
+.logo{color:#00ff9c;font-size:27px;font-weight:900}
+.sub{color:#82919d;letter-spacing:3px;font-size:11px}
+.panel{
+ background:#101820;border:1px solid #263b42;
+ border-radius:12px;padding:22px;margin-top:25px;
+}
+h2{color:#00ff9c;font-size:20px}
+p{color:#a8b6c0;line-height:1.6}
+input{
+ width:100%;padding:14px;background:#070d12;
+ border:1px solid #34505a;color:white;
+ border-radius:7px;margin:12px 0;
+}
+label{display:flex;gap:10px;color:#b7c4cb;font-size:13px}
+button{
+ width:100%;padding:15px;margin-top:20px;
+ background:#00ff9c;color:#00170d;border:0;
+ font-weight:bold;border-radius:7px;font-size:15px;
+}
+.status{color:#ffbd55;margin-top:20px;font-size:13px}
+.footer{text-align:center;color:#63717a;font-size:11px;margin-top:30px}
+</style>
+</head>
+<body>
+<div class="container">
+ <div class="logo">† MISFITZ</div>
+ <div class="sub">ANTI-CHEAT VERIFICATION SYSTEM</div>
+
+ <div class="panel">
+  <h2>PLAYER DEVICE VERIFICATION</h2>
+  <p>Welcome to MISFITZ tournament verification.</p>
+
+  <input id="player" placeholder="Enter Player ID">
+
+  <label>
+   <input type="checkbox" id="consent">
+   I understand and consent to the verification process.
+  </label>
+
+  <button onclick="startCheck()">CONTINUE</button>
+
+  <div class="status" id="status">
+   SYSTEM: WAITING FOR PLAYER
+  </div>
+ </div>
+
+ <div class="footer">
+  MISFITZ SECURITY DIVISION · EST. 2026
+ </div>
+</div>
+
+<script>
+function startCheck(){
+ const player=document.getElementById("player").value.trim();
+ const consent=document.getElementById("consent").checked;
+ const status=document.getElementById("status");
+
+ if(!player){
+  status.textContent="ERROR: ENTER PLAYER ID";
+  return;
+ }
+ if(!consent){
+  status.textContent="ERROR: CONSENT REQUIRED";
+  return;
+ }
+
+ status.textContent=
+ "PLAYER REGISTERED: "+player+
+ " | DEVICE SCANNER NOT CONNECTED";
+}
+</script>
+</body>
+</html>
